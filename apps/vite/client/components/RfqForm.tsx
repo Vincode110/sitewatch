@@ -69,20 +69,13 @@ export function RfqForm() {
     <section id="rfq" className="scroll-mt-24 border-b border-border bg-muted">
       <div className="mx-auto grid max-w-[1360px] gap-ds-xl px-ds-md py-ds-2xl md:px-ds-xl lg:grid-cols-12 lg:py-ds-3xl">
         <div className="lg:col-span-4">
-          <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground">SECTION 05 — REQUEST FOR QUOTE</p>
-          <h2 className="mt-ds-md font-sans text-3xl font-extrabold leading-tight tracking-[-0.025em] text-foreground md:text-[44px]">Tell us the requirement. We reply on WhatsApp.</h2>
-          <p className="mt-ds-lg font-sans text-lg leading-8 text-muted-foreground">Answer four things. The operations desk gets one clear message.</p>
-          <ol className="mt-ds-lg divide-y divide-border border-y border-border">
-            <li className="py-ds-sm font-mono text-sm text-foreground">1. What service</li>
-            <li className="py-ds-sm font-mono text-sm text-foreground">2. How many people</li>
-            <li className="py-ds-sm font-mono text-sm text-foreground">3. Where the site is</li>
-            <li className="py-ds-sm font-mono text-sm text-foreground">4. Which shift</li>
-          </ol>
+          <h2 className="font-sans text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground md:text-[56px]">Ask for a quote.</h2>
+          <p className="mt-ds-lg font-sans text-lg leading-8 text-muted-foreground">Fill this in and it opens WhatsApp with your requirement already written. Our operations desk replies from there.</p>
         </div>
 
         <form noValidate onSubmit={onSubmit} className="rounded-md border border-border bg-card lg:col-span-8">
           <div className="border-b border-border px-ds-md py-ds-sm md:px-ds-xl">
-            <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground">FORM RFQ-01 · ALL FIELDS REQUIRED</p>
+            <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground">All fields are required</p>
           </div>
           <div className="flex flex-col gap-ds-xl px-ds-md py-ds-xl md:px-ds-xl">
             <fieldset aria-describedby={errors.services ? "err-services" : undefined}>

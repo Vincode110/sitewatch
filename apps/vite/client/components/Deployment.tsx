@@ -1,39 +1,29 @@
 export function Deployment() {
   return (
-    <section aria-labelledby="deploy-heading" className="border-b border-border">
+    <section aria-labelledby="deploy-heading" className="bg-secondary text-secondary-foreground">
       <div className="mx-auto max-w-[1360px] px-ds-md py-ds-2xl md:px-ds-xl lg:py-ds-3xl">
-        <div className="flex flex-col gap-ds-md md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground">SECTION 03 — PROCEDURE</p>
-            <h2 id="deploy-heading" className="mt-ds-md font-sans text-3xl font-extrabold leading-tight tracking-[-0.025em] text-foreground md:text-[44px]">How deployment works.</h2>
-          </div>
-          <p className="max-w-[28rem] font-sans text-base leading-7 text-muted-foreground">The same four steps for every site, whether it is one guard post or a full production shift.</p>
-        </div>
+        <h2 id="deploy-heading" className="max-w-[18ch] font-sans text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-secondary-foreground md:text-[56px]">From your phone call to people on site.</h2>
 
-        <ol className="mt-ds-xl grid border-t-2 border-foreground md:grid-cols-2 xl:grid-cols-4">
-          <li className="border-b border-border py-ds-lg md:pr-ds-lg xl:border-b-0 xl:border-r xl:pb-0">
-            <p className="font-mono text-sm tabular-nums text-muted-foreground">STEP 1</p>
-            <h3 className="mt-ds-md font-sans text-xl font-bold leading-7 tracking-[-0.01em] text-foreground">Tell us the requirement</h3>
-            <p className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Role, number, shift, location, start date.</p>
-            <p className="mt-ds-md font-mono text-xs text-muted-foreground">Input: your brief → Output: written requirement</p>
+        <ol className="mt-ds-2xl grid gap-y-ds-xl md:grid-cols-2 xl:grid-cols-4">
+          <li className="border-l border-secondary-foreground/20 pl-ds-lg pr-ds-md">
+            <span className="block font-sans text-[88px] font-extrabold leading-none tracking-[-0.05em] text-primary">1</span>
+            <h3 className="mt-ds-lg font-sans text-xl font-bold leading-7 text-secondary-foreground">You tell us what you need</h3>
+            <p className="mt-ds-sm font-sans text-base leading-7 text-secondary-foreground/75">Role, number of people, shift, location and start date.</p>
           </li>
-          <li className="border-b border-border py-ds-lg md:border-l md:pl-ds-lg xl:border-b-0 xl:border-l-0 xl:border-r xl:pb-0 xl:pr-ds-lg">
-            <p className="font-mono text-sm tabular-nums text-muted-foreground">STEP 2</p>
-            <h3 className="mt-ds-md font-sans text-xl font-bold leading-7 tracking-[-0.01em] text-foreground">We shortlist and deploy</h3>
-            <p className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Suitable candidates matched to the site.</p>
-            <p className="mt-ds-md font-mono text-xs text-muted-foreground">Input: requirement → Output: people on site</p>
+          <li className="border-l border-secondary-foreground/20 pl-ds-lg pr-ds-md">
+            <span className="block font-sans text-[88px] font-extrabold leading-none tracking-[-0.05em] text-primary">2</span>
+            <h3 className="mt-ds-lg font-sans text-xl font-bold leading-7 text-secondary-foreground">We shortlist and deploy</h3>
+            <p className="mt-ds-sm font-sans text-base leading-7 text-secondary-foreground/75">People are matched to your site, not sent in bulk.</p>
           </li>
-          <li className="border-b border-border py-ds-lg md:pr-ds-lg xl:border-b-0 xl:border-r xl:pb-0 xl:pl-ds-lg">
-            <p className="font-mono text-sm tabular-nums text-muted-foreground">STEP 3</p>
-            <h3 className="mt-ds-md font-sans text-xl font-bold leading-7 tracking-[-0.01em] text-foreground">Supervisors track attendance</h3>
-            <p className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Daily operating discipline.</p>
-            <p className="mt-ds-md font-mono text-xs text-muted-foreground">Input: daily shift → Output: attendance followed up</p>
+          <li className="border-l border-secondary-foreground/20 pl-ds-lg pr-ds-md">
+            <span className="block font-sans text-[88px] font-extrabold leading-none tracking-[-0.05em] text-primary">3</span>
+            <h3 className="mt-ds-lg font-sans text-xl font-bold leading-7 text-secondary-foreground">Supervisors follow up daily</h3>
+            <p className="mt-ds-sm font-sans text-base leading-7 text-secondary-foreground/75">Attendance is checked every shift with your in-charge.</p>
           </li>
-          <li className="py-ds-lg md:border-l md:pl-ds-lg xl:border-l-0 xl:pb-0">
-            <p className="flex items-center gap-ds-sm font-mono text-sm tabular-nums text-muted-foreground"><span className="h-2 w-2 bg-primary" aria-hidden="true" />STEP 4</p>
-            <h3 className="mt-ds-md font-sans text-xl font-bold leading-7 tracking-[-0.01em] text-foreground">One desk for issues</h3>
-            <p className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Replacement and escalation coordination.</p>
-            <p className="mt-ds-md font-mono text-xs text-muted-foreground">Input: your call → Output: one owner for the issue</p>
+          <li className="border-l border-secondary-foreground/20 pl-ds-lg pr-ds-md">
+            <span className="block font-sans text-[88px] font-extrabold leading-none tracking-[-0.05em] text-primary">4</span>
+            <h3 className="mt-ds-lg font-sans text-xl font-bold leading-7 text-secondary-foreground">One desk sorts out issues</h3>
+            <p className="mt-ds-sm font-sans text-base leading-7 text-secondary-foreground/75">Replacements and complaints go to one number.</p>
           </li>
         </ol>
       </div>

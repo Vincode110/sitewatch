@@ -1,47 +1,49 @@
-import { Check } from "lucide-react"
+import { assetPath } from "../lib/assetPath"
 
 export function WhyJtno() {
   return (
-    <section id="why" className="scroll-mt-24 bg-secondary text-secondary-foreground">
-      <div className="mx-auto grid max-w-[1360px] gap-ds-xl px-ds-md py-ds-2xl md:px-ds-xl lg:grid-cols-12 lg:py-ds-3xl">
-        <div className="lg:col-span-4">
-          <p className="font-mono text-xs tracking-[0.14em] text-secondary-foreground/70">SECTION 02 — WHY JTNO</p>
-          <h2 className="mt-ds-md font-sans text-3xl font-extrabold leading-tight tracking-[-0.025em] text-secondary-foreground md:text-[44px]">One accountable desk for daily operations.</h2>
-          <p className="mt-ds-lg max-w-[26rem] font-sans text-base leading-7 text-secondary-foreground/80">Most vendor problems start after deployment. This is how we keep the work in order once people are on your site.</p>
+    <section id="why" className="scroll-mt-24 border-b border-border bg-background">
+      <div className="mx-auto grid max-w-[1360px] gap-ds-2xl px-ds-md py-ds-2xl md:px-ds-xl lg:grid-cols-12 lg:py-ds-3xl">
+        <div className="relative lg:col-span-5">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted lg:w-[82%]">
+            <img src={assetPath("mercury-stock/adobe-stock-367588774-5ab3e802e27e.jpg")} alt="Supervisor checking a printed sheet against stock in a warehouse aisle" width={800} height={1000} className="absolute inset-0 h-full w-full object-cover" onError={(event) => { event.currentTarget.hidden = true }} />
+          </div>
+          <div className="relative -mt-ds-3xl ml-auto aspect-square w-[55%] overflow-hidden rounded-sm border-8 border-background bg-muted">
+            <img src={assetPath("mercury-stock/adobe-stock-482692295-06a913ee217f.jpg")} alt="Uniformed security guard on duty speaking on a two-way radio" width={800} height={1000} className="absolute inset-0 h-full w-full object-cover object-top" onError={(event) => { event.currentTarget.hidden = true }} />
+          </div>
         </div>
 
-        <ol className="border-t border-secondary-foreground/25 lg:col-span-8">
-          <li className="grid grid-cols-[2.5rem_1fr] gap-x-ds-md border-b border-secondary-foreground/25 py-ds-lg md:grid-cols-[3rem_1fr_1.2fr]">
-            <span className="font-mono text-sm tabular-nums text-secondary-foreground/70">A.01</span>
-            <h3 className="flex items-start gap-ds-sm font-sans text-lg font-bold leading-6 text-secondary-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />Requirement understood before deployment</h3>
-            <p className="col-start-2 mt-ds-xs font-sans text-base leading-7 text-secondary-foreground/80 md:col-start-3 md:mt-0">We confirm role, headcount, shift and site conditions with you first. Nobody is sent on guesswork.</p>
-          </li>
-          <li className="grid grid-cols-[2.5rem_1fr] gap-x-ds-md border-b border-secondary-foreground/25 py-ds-lg md:grid-cols-[3rem_1fr_1.2fr]">
-            <span className="font-mono text-sm tabular-nums text-secondary-foreground/70">A.02</span>
-            <h3 className="flex items-start gap-ds-sm font-sans text-lg font-bold leading-6 text-secondary-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />Site-specific manpower planning</h3>
-            <p className="col-start-2 mt-ds-xs font-sans text-base leading-7 text-secondary-foreground/80 md:col-start-3 md:mt-0">A gate post, a packing line and an office floor need different people. Planning is done per site.</p>
-          </li>
-          <li className="grid grid-cols-[2.5rem_1fr] gap-x-ds-md border-b border-secondary-foreground/25 py-ds-lg md:grid-cols-[3rem_1fr_1.2fr]">
-            <span className="font-mono text-sm tabular-nums text-secondary-foreground/70">A.03</span>
-            <h3 className="flex items-start gap-ds-sm font-sans text-lg font-bold leading-6 text-secondary-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />Documentation discipline</h3>
-            <p className="col-start-2 mt-ds-xs font-sans text-base leading-7 text-secondary-foreground/80 md:col-start-3 md:mt-0">Worker records and deployment papers are kept in order, so your HR and admin teams are not left chasing them.</p>
-          </li>
-          <li className="grid grid-cols-[2.5rem_1fr] gap-x-ds-md border-b border-secondary-foreground/25 py-ds-lg md:grid-cols-[3rem_1fr_1.2fr]">
-            <span className="font-mono text-sm tabular-nums text-secondary-foreground/70">A.04</span>
-            <h3 className="flex items-start gap-ds-sm font-sans text-lg font-bold leading-6 text-secondary-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />Attendance and supervisor coordination</h3>
-            <p className="col-start-2 mt-ds-xs font-sans text-base leading-7 text-secondary-foreground/80 md:col-start-3 md:mt-0">Supervisors follow up on attendance every day and stay in touch with your site in-charge.</p>
-          </li>
-          <li className="grid grid-cols-[2.5rem_1fr] gap-x-ds-md border-b border-secondary-foreground/25 py-ds-lg md:grid-cols-[3rem_1fr_1.2fr]">
-            <span className="font-mono text-sm tabular-nums text-secondary-foreground/70">A.05</span>
-            <h3 className="flex items-start gap-ds-sm font-sans text-lg font-bold leading-6 text-secondary-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />Single contact for replacements and escalations</h3>
-            <p className="col-start-2 mt-ds-xs font-sans text-base leading-7 text-secondary-foreground/80 md:col-start-3 md:mt-0">When someone is absent or a problem comes up, you call one desk. Not a chain of numbers.</p>
-          </li>
-          <li className="grid grid-cols-[2.5rem_1fr] gap-x-ds-md border-b border-secondary-foreground/25 py-ds-lg md:grid-cols-[3rem_1fr_1.2fr]">
-            <span className="font-mono text-sm tabular-nums text-secondary-foreground/70">A.06</span>
-            <h3 className="flex items-start gap-ds-sm font-sans text-lg font-bold leading-6 text-secondary-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />Local presence in Sector 34A and Industrial Area Phase 2</h3>
-            <p className="col-start-2 mt-ds-xs font-sans text-base leading-7 text-secondary-foreground/80 md:col-start-3 md:mt-0">Our office and industrial-area presence are both in Chandigarh. You can reach us in person.</p>
-          </li>
-        </ol>
+        <div className="lg:col-span-7 lg:pl-ds-xl">
+          <h2 className="font-sans text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground md:text-[56px]">Sending people is easy. Keeping a site running is the job.</h2>
+          <p className="mt-ds-lg max-w-[36rem] font-sans text-lg leading-8 text-muted-foreground">Most vendor trouble starts after the first week. This is what we do once our people are on your floor.</p>
+
+          <dl className="mt-ds-xl grid gap-x-ds-xl sm:grid-cols-2">
+            <div className="border-t-2 border-foreground py-ds-lg">
+              <dt className="font-sans text-xl font-bold leading-7 text-foreground">We visit before we deploy</dt>
+              <dd className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Role, headcount, shift and site conditions are confirmed with you first.</dd>
+            </div>
+            <div className="border-t-2 border-foreground py-ds-lg">
+              <dt className="font-sans text-xl font-bold leading-7 text-foreground">Planned per site</dt>
+              <dd className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">A gate post, a packing line and an office floor need different people.</dd>
+            </div>
+            <div className="border-t border-border py-ds-lg">
+              <dt className="font-sans text-xl font-bold leading-7 text-foreground">Papers kept in order</dt>
+              <dd className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Worker records and deployment documents are ready when HR or admin asks.</dd>
+            </div>
+            <div className="border-t border-border py-ds-lg">
+              <dt className="font-sans text-xl font-bold leading-7 text-foreground">Daily attendance follow-up</dt>
+              <dd className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Supervisors check attendance and stay in touch with your site in-charge.</dd>
+            </div>
+            <div className="border-t border-border py-ds-lg">
+              <dt className="font-sans text-xl font-bold leading-7 text-foreground">One number for problems</dt>
+              <dd className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Absences, replacements and complaints go to one desk, not a chain of contacts.</dd>
+            </div>
+            <div className="border-t border-border py-ds-lg">
+              <dt className="font-sans text-xl font-bold leading-7 text-foreground">Based in Chandigarh</dt>
+              <dd className="mt-ds-sm font-sans text-base leading-7 text-muted-foreground">Offices in Sector 34A and Industrial Area Phase 2. You can meet us in person.</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
   )

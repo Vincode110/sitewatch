@@ -60,14 +60,13 @@ export function ServiceIndex() {
   return (
     <section id="services" className="scroll-mt-24 border-b border-border">
       <div className="mx-auto max-w-[1360px] px-ds-md py-ds-2xl md:px-ds-xl lg:py-ds-3xl">
-        <div className="grid gap-ds-md border-b border-foreground pb-ds-lg lg:grid-cols-12">
-          <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground lg:col-span-3">SECTION 01 — SERVICE INDEX</p>
-          <h2 className="font-sans text-3xl font-extrabold leading-tight tracking-[-0.025em] text-foreground md:text-[44px] lg:col-span-6">Five services. One desk that answers for them.</h2>
-          <p className="font-sans text-base leading-7 text-muted-foreground lg:col-span-3">Select a service to see who it suits and what you can expect on site.</p>
+        <div className="grid gap-ds-md pb-ds-xl lg:grid-cols-12 lg:items-end">
+          <h2 className="font-sans text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground md:text-[56px] lg:col-span-8">What we can put on your site.</h2>
+          <p className="font-sans text-lg leading-8 text-muted-foreground lg:col-span-4">Pick one or combine several. Every service runs through the same operations desk.</p>
         </div>
 
         <div className="grid lg:grid-cols-12">
-          <div role="tablist" aria-orientation="vertical" aria-label="Services" className="flex flex-col lg:col-span-5 lg:border-r lg:border-border">
+          <div role="tablist" aria-orientation="vertical" aria-label="Services" className="flex flex-col border-t-2 border-foreground lg:col-span-5">
             {services.map((service, index) => (
               <button
                 key={service.no}
@@ -83,21 +82,19 @@ export function ServiceIndex() {
                 className="group relative flex min-h-16 w-full items-center gap-ds-lg border-b border-border py-ds-md pl-ds-md pr-ds-md text-left text-muted-foreground transition-colors duration-200 hover:bg-card hover:text-foreground focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-selected:bg-card aria-selected:text-foreground"
               >
                 <span className="absolute inset-y-0 left-0 w-1 bg-primary opacity-0 transition-opacity duration-200 group-aria-selected:opacity-100" aria-hidden="true" />
-                <span className="font-mono text-sm tabular-nums">{service.no}</span>
-                <span className="font-sans text-lg font-bold leading-6 tracking-[-0.01em] md:text-xl">{service.name}</span>
+                <span className="font-sans text-xl font-bold leading-7 tracking-[-0.015em] md:text-2xl">{service.name}</span>
               </button>
             ))}
           </div>
 
-          <div id="service-panel" role="tabpanel" aria-labelledby={`service-tab-${active}`} tabIndex={0} className="bg-card px-ds-md py-ds-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring md:px-ds-xl lg:col-span-7 lg:border-b lg:border-border">
+          <div id="service-panel" role="tabpanel" aria-labelledby={`service-tab-${active}`} tabIndex={0} className="rounded-sm bg-card px-ds-md py-ds-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring md:px-ds-xl lg:col-span-7 lg:ml-ds-xl">
             <div key={active} className="motion-safe:animate-[fade-in_200ms_ease-out]">
-              <p className="font-mono text-sm tabular-nums text-muted-foreground">{`${current.no} / 05`}</p>
-              <h3 className="mt-ds-sm font-sans text-2xl font-extrabold leading-tight tracking-[-0.02em] text-foreground md:text-3xl">{current.name}</h3>
+              <h3 className="font-sans text-2xl font-extrabold leading-tight tracking-[-0.02em] text-foreground md:text-3xl">{current.name}</h3>
               <p className="mt-ds-md max-w-[36rem] font-sans text-lg leading-8 text-foreground">{current.summary}</p>
 
               <div className="mt-ds-xl grid gap-ds-xl md:grid-cols-2">
                 <div>
-                  <h4 className="border-b border-border pb-ds-sm font-mono text-xs tracking-[0.12em] text-muted-foreground">BEST SUITED FOR</h4>
+                  <h4 className="border-b border-border pb-ds-sm font-sans text-sm font-semibold text-muted-foreground">Good fit for</h4>
                   <ul className="divide-y divide-border">
                     {current.suited.map((item, index) => (
                       <li key={index} className="py-ds-sm font-sans text-base leading-7 text-foreground">{item}</li>
@@ -105,7 +102,7 @@ export function ServiceIndex() {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="border-b border-border pb-ds-sm font-mono text-xs tracking-[0.12em] text-muted-foreground">WHAT YOU CAN EXPECT</h4>
+                  <h4 className="border-b border-border pb-ds-sm font-sans text-sm font-semibold text-muted-foreground">How it runs</h4>
                   <ol className="divide-y divide-border">
                     {current.expect.map((item, index) => (
                       <li key={index} className="flex gap-ds-sm py-ds-sm font-sans text-base leading-7 text-foreground"><span className="font-mono text-sm leading-7 tabular-nums text-muted-foreground">{`${index + 1}.`}</span>{item}</li>
@@ -118,7 +115,7 @@ export function ServiceIndex() {
                 href={whatsappLink(`Hello JTNO operations desk, I would like to request: ${current.name}. Please contact me to discuss the requirement.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ds-button ds-button-secondary mt-ds-xl min-h-12 px-ds-lg"
+                className="ds-button ds-button-primary mt-ds-xl min-h-12 px-ds-lg"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Request this service

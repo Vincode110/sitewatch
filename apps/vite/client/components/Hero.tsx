@@ -1,57 +1,49 @@
-import { ArrowRight, MessageCircle } from "lucide-react"
+import { ArrowRight, MessageCircle, Phone } from "lucide-react"
 import { assetPath } from "../lib/assetPath"
-import { WHATSAPP_DESK } from "../lib/contact"
+import { PHONE_TEL, WHATSAPP_DESK } from "../lib/contact"
 
 export function Hero() {
   return (
-    <section id="top" className="border-b border-border">
-      <div className="mx-auto grid max-w-[1360px] gap-ds-xl px-ds-md pb-ds-2xl pt-ds-xl md:px-ds-xl lg:grid-cols-12 lg:gap-ds-2xl lg:pb-ds-3xl lg:pt-ds-2xl">
-        <div className="flex flex-col justify-center lg:col-span-5">
-          <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground">FILE 00 — OPERATIONS PARTNER · CHANDIGARH TRICITY</p>
-          <h1 className="mt-ds-lg font-sans text-[42px] font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl xl:text-[76px]">Manpower and security, managed without drama.</h1>
-          <p className="mt-ds-lg max-w-[34rem] font-sans text-lg leading-8 text-muted-foreground">Industrial staffing, security services, housekeeping and facility support for factories, warehouses and commercial sites across the Tricity region.</p>
-          <div className="mt-ds-xl flex flex-col gap-ds-sm sm:flex-row sm:flex-wrap">
-            <a href="#rfq" className="ds-button ds-button-primary min-h-12 px-ds-lg text-[15px]">
-              Request a staffing quote
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a href={WHATSAPP_DESK} target="_blank" rel="noopener noreferrer" className="ds-button min-h-12 px-ds-md text-[15px] underline decoration-border underline-offset-4 hover:decoration-foreground">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              WhatsApp the operations desk
-            </a>
-          </div>
-        </div>
+    <section id="top" className="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
+      <img
+        src={assetPath("mercury-stock/adobe-stock-531836668-d1e677aa6205.jpg")}
+        alt="Machine operator in a hard hat working at a lathe on a factory floor"
+        width={1600}
+        height={1067}
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]"
+        onError={(event) => { event.currentTarget.hidden = true }}
+      />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-secondary via-secondary/90 to-secondary/20" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-secondary to-transparent" aria-hidden="true" />
 
-        <div className="lg:col-span-7">
-          <div className="grid grid-cols-6 gap-ds-sm">
-            <figure className="col-span-6 sm:col-span-4 sm:row-span-2">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-accent sm:aspect-auto sm:h-full sm:min-h-[460px]">
-                <img src={assetPath("mercury-stock/adobe-stock-531836668-d1e677aa6205.jpg")} alt="Machine operator in a hard hat working at a lathe on a factory floor, seen from the side" width={1600} height={1067} className="absolute inset-0 h-full w-full object-cover" onError={(event) => { event.currentTarget.hidden = true }} />
-              </div>
-              <figcaption className="mt-ds-xs font-mono text-xs text-muted-foreground">Fig. 01 — Production floor</figcaption>
-            </figure>
-            <figure className="col-span-3 sm:col-span-2">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-accent">
-                <img src={assetPath("mercury-stock/adobe-stock-367588774-5ab3e802e27e.jpg")} alt="Supervisor reviewing a printed sheet against stock in a warehouse aisle" width={800} height={1000} className="absolute inset-0 h-full w-full object-cover" onError={(event) => { event.currentTarget.hidden = true }} />
-              </div>
-              <figcaption className="mt-ds-xs font-mono text-xs text-muted-foreground">Fig. 02 — Roster check</figcaption>
-            </figure>
-            <figure className="col-span-3 sm:col-span-2">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-accent">
-                <img src={assetPath("mercury-stock/adobe-stock-482692295-06a913ee217f.jpg")} alt="Uniformed security professional on duty, speaking on a two-way radio" width={800} height={1000} className="absolute inset-0 h-full w-full object-cover object-top" onError={(event) => { event.currentTarget.hidden = true }} />
-              </div>
-              <figcaption className="mt-ds-xs font-mono text-xs text-muted-foreground">Fig. 03 — Site security</figcaption>
-            </figure>
-          </div>
+      <div className="mx-auto flex min-h-[640px] max-w-[1360px] flex-col justify-end px-ds-md pb-ds-2xl pt-ds-3xl md:px-ds-xl lg:min-h-[720px]">
+        <p className="font-sans text-base font-semibold text-primary">Chandigarh · Mohali · Panchkula · Baddi</p>
+        <h1 className="mt-ds-md max-w-[15ch] font-sans text-[44px] font-extrabold leading-[0.98] tracking-[-0.04em] text-secondary-foreground sm:text-7xl xl:text-[104px]">Workers, guards and housekeeping for your site.</h1>
+        <p className="mt-ds-lg max-w-[38rem] font-sans text-xl leading-8 text-secondary-foreground/80">JTNO Services supplies and supervises manpower for factories, warehouses and offices across the Tricity. You call one desk. We handle the rest.</p>
+
+        <div className="mt-ds-xl flex flex-col gap-ds-sm sm:flex-row sm:flex-wrap sm:items-center">
+          <a href="#rfq" className="ds-button ds-button-primary min-h-14 px-ds-xl text-base">
+            Get a quote
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href={WHATSAPP_DESK} target="_blank" rel="noopener noreferrer" className="ds-button min-h-14 border-secondary-foreground/40 px-ds-lg text-base text-secondary-foreground hover:border-secondary-foreground">
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            WhatsApp us
+          </a>
+          <a href={PHONE_TEL} className="flex min-h-14 items-center gap-ds-sm px-ds-md font-mono text-lg tabular-nums text-secondary-foreground hover:text-primary">
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            +91 98782 48117
+          </a>
         </div>
       </div>
 
-      <div className="border-t border-border bg-card">
-        <ul className="mx-auto flex max-w-[1360px] flex-col divide-y divide-border px-ds-md md:flex-row md:divide-x md:divide-y-0 md:px-ds-xl">
-          <li className="flex items-center gap-ds-sm py-ds-md font-mono text-sm text-foreground md:flex-1 md:pr-ds-lg"><span className="h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />Sector 34A Office</li>
-          <li className="flex items-center gap-ds-sm py-ds-md font-mono text-sm text-foreground md:flex-1 md:px-ds-lg"><span className="h-2 w-2 shrink-0 bg-secondary" aria-hidden="true" />Industrial Area Phase 2 Presence</li>
-          <li className="flex items-center gap-ds-sm py-ds-md font-mono text-sm text-foreground md:flex-1 md:pl-ds-lg"><span className="h-2 w-2 shrink-0 bg-secondary" aria-hidden="true" />One operations desk</li>
-        </ul>
+      <div className="border-t border-secondary-foreground/15 bg-secondary">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-2 px-ds-md md:grid-cols-4 md:px-ds-xl">
+          <a href="#services" className="border-b border-r border-secondary-foreground/15 py-ds-lg pr-ds-md font-sans text-lg font-bold text-secondary-foreground hover:text-primary md:border-b-0">Industrial manpower</a>
+          <a href="#services" className="border-b border-secondary-foreground/15 py-ds-lg pl-ds-md font-sans text-lg font-bold text-secondary-foreground hover:text-primary md:border-b-0 md:border-r md:px-ds-md">Security guards</a>
+          <a href="#services" className="border-r border-secondary-foreground/15 py-ds-lg pr-ds-md font-sans text-lg font-bold text-secondary-foreground hover:text-primary md:px-ds-md">Housekeeping</a>
+          <a href="#services" className="py-ds-lg pl-ds-md font-sans text-lg font-bold text-secondary-foreground hover:text-primary">Facility management</a>
+        </div>
       </div>
     </section>
   )
