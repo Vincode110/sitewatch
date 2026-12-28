@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react"
 import { AlertCircle, CheckCircle2, MessageCircle } from "lucide-react"
 import { whatsappLink } from "../lib/contact"
+import { Reveal } from "./Reveal"
 
 const SERVICES = ["Industrial Manpower", "Skilled Staffing", "Security", "Housekeeping", "Facility Management"]
 const HEADCOUNTS = ["1–10", "11–50", "51–200", "200+"]
@@ -69,8 +70,10 @@ export function RfqForm() {
     <section id="rfq" className="scroll-mt-24 border-b border-border bg-muted">
       <div className="mx-auto grid max-w-[1360px] gap-ds-xl px-ds-md py-ds-2xl md:px-ds-xl lg:grid-cols-12 lg:py-ds-3xl">
         <div className="lg:col-span-4">
-          <h2 className="font-sans text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground md:text-[56px]">Ask for a quote.</h2>
-          <p className="mt-ds-lg font-sans text-lg leading-8 text-muted-foreground">Fill this in and it opens WhatsApp with your requirement already written. Our operations desk replies from there.</p>
+          <Reveal>
+            <h2 className="font-sans text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[64px]">Ask for a quote.</h2>
+            <p className="mt-ds-lg font-sans text-lg leading-8 text-muted-foreground">Fill this in and it opens WhatsApp with your requirement already written. Our operations desk replies from there.</p>
+          </Reveal>
         </div>
 
         <form noValidate onSubmit={onSubmit} className="rounded-md border border-border bg-card lg:col-span-8">

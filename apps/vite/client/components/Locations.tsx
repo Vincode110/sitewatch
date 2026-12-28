@@ -1,11 +1,14 @@
 import { MapPin, MessageCircle, Phone } from "lucide-react"
+import { Reveal } from "./Reveal"
 import { LANDLINE_DISPLAY, LANDLINE_TEL, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "../lib/contact"
 
 export function Locations() {
   return (
     <section id="locations" className="scroll-mt-24 border-b border-border">
       <div className="mx-auto max-w-[1360px] px-ds-md py-ds-2xl md:px-ds-xl lg:py-ds-3xl">
-        <h2 className="max-w-[40rem] font-sans text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground md:text-[56px]">Find us in Chandigarh.</h2>
+        <Reveal>
+          <h2 className="max-w-[40rem] font-sans text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[64px]">Find us in Chandigarh.</h2>
+        </Reveal>
 
         <div className="mt-ds-xl grid gap-ds-xl md:grid-cols-2">
           <article className="flex flex-col border-t-2 border-foreground">
