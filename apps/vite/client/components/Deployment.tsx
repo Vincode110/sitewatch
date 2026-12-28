@@ -5,7 +5,7 @@ const ease = [0.16, 1, 0.3, 1] as const
 
 export function Deployment() {
   return (
-    <section aria-labelledby="deploy-heading" className="relative overflow-hidden bg-secondary text-secondary-foreground">
+    <section id="process" aria-labelledby="deploy-heading" className="relative scroll-mt-24 overflow-hidden bg-secondary text-secondary-foreground">
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1360px] px-ds-md py-ds-2xl md:px-ds-xl lg:py-ds-3xl">
         <Reveal className="flex flex-col gap-ds-md lg:flex-row lg:items-end lg:justify-between">
@@ -25,29 +25,29 @@ export function Deployment() {
           />
           <ol className="grid gap-y-ds-xl pt-ds-xl md:grid-cols-2 xl:grid-cols-4">
             <li>
-              <Reveal delay={0.1} className="group pr-ds-lg">
-                <span className="block font-sans text-[112px] font-extrabold leading-none tracking-[-0.06em] text-primary transition-transform duration-500 group-hover:-translate-y-2">1</span>
+              <Reveal delay={0.1} className="pr-ds-lg">
+                <span className="block font-sans text-[112px] font-extrabold leading-none tracking-[-0.06em] text-primary">1</span>
                 <h3 className="mt-ds-lg font-sans text-2xl font-bold leading-8 text-secondary-foreground">You tell us what you need</h3>
                 <p className="mt-ds-sm font-sans text-base leading-7 text-secondary-foreground/70">Role, number of people, shift, location and start date.</p>
               </Reveal>
             </li>
             <li>
-              <Reveal delay={0.35} className="group pr-ds-lg">
-                <span className="block font-sans text-[112px] font-extrabold leading-none tracking-[-0.06em] text-primary transition-transform duration-500 group-hover:-translate-y-2">2</span>
+              <Reveal delay={0.35} className="pr-ds-lg">
+                <span className="block font-sans text-[112px] font-extrabold leading-none tracking-[-0.06em] text-primary">2</span>
                 <h3 className="mt-ds-lg font-sans text-2xl font-bold leading-8 text-secondary-foreground">We shortlist and deploy</h3>
                 <p className="mt-ds-sm font-sans text-base leading-7 text-secondary-foreground/70">People are matched to your site, not sent in bulk.</p>
               </Reveal>
             </li>
             <li>
-              <Reveal delay={0.6} className="group pr-ds-lg">
-                <span className="block font-sans text-[112px] font-extrabold leading-none tracking-[-0.06em] text-primary transition-transform duration-500 group-hover:-translate-y-2">3</span>
+              <Reveal delay={0.6} className="pr-ds-lg">
+                <span className="block font-sans text-[112px] font-extrabold leading-none tracking-[-0.06em] text-primary">3</span>
                 <h3 className="mt-ds-lg font-sans text-2xl font-bold leading-8 text-secondary-foreground">Supervisors follow up daily</h3>
                 <p className="mt-ds-sm font-sans text-base leading-7 text-secondary-foreground/70">Attendance is checked every shift with your in-charge.</p>
               </Reveal>
             </li>
             <li>
-              <Reveal delay={0.85} className="group pr-ds-lg">
-                <span className="block font-sans text-[112px] font-extrabold leading-none tracking-[-0.06em] text-primary transition-transform duration-500 group-hover:-translate-y-2">4</span>
+              <Reveal delay={0.85} className="pr-ds-lg">
+                <span className="block font-sans text-[112px] font-extrabold leading-none tracking-[-0.06em] text-primary">4</span>
                 <h3 className="mt-ds-lg font-sans text-2xl font-bold leading-8 text-secondary-foreground">One desk sorts out issues</h3>
                 <p className="mt-ds-sm font-sans text-base leading-7 text-secondary-foreground/70">Replacements and complaints go to one number.</p>
               </Reveal>

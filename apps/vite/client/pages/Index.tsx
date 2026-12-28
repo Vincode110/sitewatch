@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion"
 import { PreviewRibbon, SiteHeader } from "../components/SiteHeader"
 import { Hero } from "../components/Hero"
 import { ServiceIndex } from "../components/ServiceIndex"
@@ -9,6 +10,7 @@ import { ContactStrip, MobileActionBar, SiteFooter } from "../components/Contact
 
 export default function Index() {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen overflow-x-clip bg-background pb-[calc(4.5rem+env(safe-area-inset-bottom))] font-sans text-foreground md:pb-0">
       <PreviewRibbon />
       <SiteHeader />
@@ -24,5 +26,6 @@ export default function Index() {
       <SiteFooter />
       <MobileActionBar />
     </div>
+    </MotionConfig>
   )
 }

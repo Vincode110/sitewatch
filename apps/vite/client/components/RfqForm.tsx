@@ -142,8 +142,8 @@ export function RfqForm() {
           </div>
 
           <div className="flex flex-col gap-ds-md border-t border-border px-ds-md py-ds-lg md:flex-row md:items-center md:justify-between md:px-ds-xl">
-            <p className="font-sans text-sm text-muted-foreground">Opens WhatsApp with your answers. Nothing is stored on this page.</p>
-            <button type="submit" className="ds-button ds-button-primary min-h-12 px-ds-lg text-[15px]"><MessageCircle className="h-4 w-4" aria-hidden="true" />Send RFQ on WhatsApp</button>
+            <p className="font-sans text-sm text-muted-foreground">Opens WhatsApp with your answers filled in. You press send there. Nothing is stored on this page.</p>
+            <button type="submit" className="ds-button ds-button-primary min-h-12 px-ds-lg text-[15px]"><MessageCircle className="h-4 w-4" aria-hidden="true" />Send quote request on WhatsApp</button>
           </div>
 
           <div aria-live="polite">
@@ -153,7 +153,7 @@ export function RfqForm() {
             {sentLink && (
               <div className="flex items-start gap-ds-sm border-t border-border px-ds-md py-ds-md md:px-ds-xl">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
-                <p className="font-sans text-sm leading-6 text-foreground">Your RFQ is ready in WhatsApp. Press send there to reach the operations desk. If WhatsApp did not open, <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">open it here</a>.</p>
+                <p className="font-sans text-sm leading-6 text-foreground">Your quote request is ready in WhatsApp. Press send there to reach the operations desk. If WhatsApp did not open, <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">open it here</a>.</p>
               </div>
             )}
           </div>

@@ -1,6 +1,6 @@
-import { useRef } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
-import { ArrowRight, MessageCircle, Phone, Asterisk } from "lucide-react"
+import { useRef, useState } from "react"
+import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import { ArrowRight, MessageCircle, Phone, Asterisk, Pause, Play } from "lucide-react"
 import { assetPath } from "../lib/assetPath"
 import { PHONE_TEL, WHATSAPP_DESK } from "../lib/contact"
 
@@ -19,6 +19,39 @@ function TickerRow() {
       <Asterisk className="h-8 w-8 text-primary-foreground/60" aria-hidden="true" />
       <span className="px-ds-lg font-sans text-3xl font-extrabold tracking-[-0.03em] text-primary-foreground md:text-5xl">Facility management</span>
       <Asterisk className="h-8 w-8 text-primary-foreground/60" aria-hidden="true" />
+    </div>
+  )
+}
+
+function Ticker() {
+  const rowRef = useRef<HTMLDivElement>(null)
+  const x = useMotionValue(0)
+  const reduce = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+
+  useAnimationFrame((_, delta) => {
+    if (paused || hovered || reduce) return
+    const width = rowRef.current?.offsetWidth ?? 0
+    if (!width) return
+    let next = x.get() - delta * 0.04
+    if (next <= -width) next += width
+    x.set(next)
+  })
+
+  return (
+    <div className="relative flex items-center overflow-hidden bg-primary" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      <div className="flex-1 overflow-hidden py-ds-md">
+        <motion.div className="flex w-max" style={{ x }}>
+          <div ref={rowRef}><TickerRow /></div>
+          <div aria-hidden="true"><TickerRow /></div>
+        </motion.div>
+      </div>
+      {!reduce && (
+        <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused} aria-label={paused ? "Play scrolling services" : "Pause scrolling services"} className="relative z-10 mr-ds-md flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-primary-foreground/30 bg-primary text-primary-foreground transition-colors hover:bg-primary-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:mr-ds-xl">
+          {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+        </button>
+      )}
     </div>
   )
 }
@@ -91,7 +124,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 1.5, ease }}
           className="hidden lg:col-span-4 lg:block"
         >
-          <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="rounded-md bg-background p-ds-lg text-foreground shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
+          <div className="rounded-md bg-background p-ds-lg text-foreground shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
             <div className="flex items-center gap-ds-sm">
               <span className="relative flex h-3 w-3" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
@@ -99,27 +132,22 @@ export function Hero() {
               </span>
               <p className="font-sans text-sm font-semibold text-foreground">Operations desk</p>
             </div>
-            <p className="mt-ds-md font-sans text-2xl font-extrabold leading-tight tracking-[-0.02em] text-foreground">Need people on site? Tell us four things.</p>
+            <p className="mt-ds-md font-sans text-2xl font-extrabold leading-tight tracking-[-0.02em] text-foreground">To get a quote, have these four details ready.</p>
             <ul className="mt-ds-md flex flex-wrap gap-ds-xs">
               <li className="rounded-sm bg-muted px-ds-sm py-ds-xs font-mono text-xs text-foreground">Service</li>
               <li className="rounded-sm bg-muted px-ds-sm py-ds-xs font-mono text-xs text-foreground">Headcount</li>
               <li className="rounded-sm bg-muted px-ds-sm py-ds-xs font-mono text-xs text-foreground">Site</li>
               <li className="rounded-sm bg-muted px-ds-sm py-ds-xs font-mono text-xs text-foreground">Shift</li>
             </ul>
-            <a href={PHONE_TEL} className="mt-ds-lg flex items-center justify-between border-t border-border pt-ds-md font-mono text-lg tabular-nums text-foreground hover:text-primary">
+            <a href={PHONE_TEL} aria-label="Call the operations desk on +91 98782 48117" className="mt-ds-lg flex items-center justify-between border-t border-border pt-ds-md font-mono text-lg tabular-nums text-foreground hover:underline">
               +91 98782 48117
               <Phone className="h-5 w-5" aria-hidden="true" />
             </a>
-          </motion.div>
+          </div>
         </motion.div>
       </motion.div>
 
-      <div className="overflow-hidden bg-primary py-ds-md">
-        <motion.div className="flex w-max" animate={{ x: ["0%", "-50%"] }} transition={{ duration: 38, ease: "linear", repeat: Infinity }}>
-          <TickerRow />
-          <div aria-hidden="true"><TickerRow /></div>
-        </motion.div>
-      </div>
+      <Ticker />
     </section>
   )
 }

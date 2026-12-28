@@ -1,5 +1,5 @@
 import { MessageCircle, Phone } from "lucide-react"
-import { PHONE_TEL, WHATSAPP_DESK, whatsappLink } from "../lib/contact"
+import { PHONE_TEL, WHATSAPP_DESK } from "../lib/contact"
 
 export function ContactStrip() {
   return (
@@ -11,7 +11,7 @@ export function ContactStrip() {
         </div>
         <div className="flex flex-col gap-ds-sm sm:flex-row">
           <a href={PHONE_TEL} className="ds-button min-h-12 border-accent-foreground bg-accent-foreground px-ds-lg text-[15px] text-accent hover:bg-background"><Phone className="h-4 w-4" aria-hidden="true" />Call now</a>
-          <a href={WHATSAPP_DESK} target="_blank" rel="noopener noreferrer" className="ds-button min-h-12 border-accent-foreground/60 px-ds-lg text-[15px] text-accent-foreground hover:border-accent-foreground"><MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp operations desk</a>
+          <a href={WHATSAPP_DESK} target="_blank" rel="noopener noreferrer" className="ds-button min-h-12 border-accent-foreground/60 px-ds-lg text-[15px] text-accent-foreground hover:border-accent-foreground"><MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp us</a>
         </div>
       </div>
     </section>
@@ -43,7 +43,7 @@ export function MobileActionBar() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-ds-md pt-ds-sm pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">
       <div className="grid grid-cols-2 gap-ds-sm">
         <a href={PHONE_TEL} className="ds-button ds-button-secondary min-h-12 text-[15px]"><Phone className="h-4 w-4" aria-hidden="true" />Call</a>
-        <a href={whatsappLink("Hello JTNO operations desk, I would like to send an RFQ.")} target="_blank" rel="noopener noreferrer" className="ds-button ds-button-primary min-h-12 text-[15px]"><MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp RFQ</a>
+        <a href="#rfq" className="ds-button ds-button-primary min-h-12 text-[15px]">Get a quote</a>
       </div>
     </div>
   )

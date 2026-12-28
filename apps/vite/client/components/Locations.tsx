@@ -13,7 +13,7 @@ export function Locations() {
         <div className="mt-ds-xl grid gap-ds-xl md:grid-cols-2">
           <article className="flex flex-col border-t-2 border-foreground">
             <div className="flex items-center justify-between pt-ds-lg">
-              <p className="font-sans text-sm font-semibold text-primary">Head office</p>
+              <p className="font-sans text-sm font-semibold text-muted-foreground">Head office</p>
               <MapPin className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
             </div>
             <div className="flex flex-1 flex-col pb-ds-lg pt-ds-sm">
@@ -24,15 +24,15 @@ export function Locations() {
                 <div className="flex justify-between gap-ds-md py-ds-sm"><dt className="font-mono text-sm text-muted-foreground">Operations mobile</dt><dd className="font-mono text-sm tabular-nums text-foreground">{PHONE_DISPLAY}</dd></div>
               </dl>
               <div className="mt-ds-lg flex flex-wrap gap-ds-sm">
-                <a href={LANDLINE_TEL} className="ds-button ds-button-secondary min-h-11 px-ds-md"><Phone className="h-4 w-4" aria-hidden="true" />Call office</a>
-                <a href={whatsappLink("Hello JTNO operations desk (Sector 34A office), I have a requirement to discuss.")} target="_blank" rel="noopener noreferrer" className="ds-button ds-button-secondary min-h-11 px-ds-md"><MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp operations</a>
+                <a href={LANDLINE_TEL} className="ds-button ds-button-secondary min-h-11 px-ds-md"><Phone className="h-4 w-4" aria-hidden="true" />Call</a>
+                <a href={whatsappLink("Hello JTNO operations desk (Sector 34A office), I have a requirement to discuss.")} target="_blank" rel="noopener noreferrer" className="ds-button ds-button-secondary min-h-11 px-ds-md"><MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp us</a>
               </div>
             </div>
           </article>
 
           <article className="flex flex-col border-t-2 border-foreground">
             <div className="flex items-center justify-between pt-ds-lg">
-              <p className="font-sans text-sm font-semibold text-primary">Industrial area</p>
+              <p className="font-sans text-sm font-semibold text-muted-foreground">Industrial area</p>
               <MapPin className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
             </div>
             <div className="flex flex-1 flex-col pb-ds-lg pt-ds-sm">
@@ -43,8 +43,8 @@ export function Locations() {
                 <div className="flex justify-between gap-ds-md py-ds-sm"><dt className="font-mono text-sm text-muted-foreground">Office line</dt><dd className="font-mono text-sm tabular-nums text-foreground">{LANDLINE_DISPLAY}</dd></div>
               </dl>
               <div className="mt-ds-lg flex flex-wrap gap-ds-sm">
-                <a href={PHONE_TEL} className="ds-button ds-button-secondary min-h-11 px-ds-md"><Phone className="h-4 w-4" aria-hidden="true" />Call operations</a>
-                <a href={whatsappLink("Hello JTNO operations desk (Industrial Area Phase 2), I have a requirement to discuss.")} target="_blank" rel="noopener noreferrer" className="ds-button ds-button-secondary min-h-11 px-ds-md"><MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp operations</a>
+                <a href={PHONE_TEL} className="ds-button ds-button-secondary min-h-11 px-ds-md"><Phone className="h-4 w-4" aria-hidden="true" />Call</a>
+                <a href={whatsappLink("Hello JTNO operations desk (Industrial Area Phase 2), I have a requirement to discuss.")} target="_blank" rel="noopener noreferrer" className="ds-button ds-button-secondary min-h-11 px-ds-md"><MessageCircle className="h-4 w-4" aria-hidden="true" />WhatsApp us</a>
               </div>
             </div>
           </article>

@@ -78,7 +78,7 @@ export function ServiceIndex() {
       <div className="relative mx-auto max-w-[1360px] px-ds-md py-ds-2xl md:px-ds-xl lg:py-ds-3xl">
         <Reveal className="grid gap-ds-md pb-ds-xl lg:grid-cols-12 lg:items-end">
           <h2 className="font-sans text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[64px] lg:col-span-8">What we can put on your site.</h2>
-          <p className="font-sans text-lg leading-8 text-muted-foreground lg:col-span-4">Pick one or combine several. Every service runs through the same operations desk.</p>
+          <p className="font-sans text-lg leading-8 text-muted-foreground lg:col-span-4">Choose a service to see who it suits and how it runs. You can combine several in one quote.</p>
         </Reveal>
 
         <Reveal delay={0.1} className="grid gap-ds-xl lg:grid-cols-12">
@@ -94,7 +94,6 @@ export function ServiceIndex() {
                 aria-controls="service-panel"
                 tabIndex={active === index ? 0 : -1}
                 onClick={() => setActive(index)}
-                onMouseEnter={() => setActive(index)}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 className="group relative flex min-h-20 w-full items-center justify-between gap-ds-md border-b border-border py-ds-md pl-ds-lg pr-ds-md text-left text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-selected:text-foreground"
               >

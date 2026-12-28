@@ -20,6 +20,7 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="hidden items-center gap-ds-xs lg:flex">
           <a href="#services" className="flex min-h-11 items-center rounded-sm px-ds-md font-sans text-base font-semibold text-foreground hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">Services</a>
           <a href="#why" className="flex min-h-11 items-center rounded-sm px-ds-md font-sans text-base font-semibold text-foreground hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">Why JTNO</a>
+          <a href="#process" className="flex min-h-11 items-center rounded-sm px-ds-md font-sans text-base font-semibold text-foreground hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">How it works</a>
           <a href="#locations" className="flex min-h-11 items-center rounded-sm px-ds-md font-sans text-base font-semibold text-foreground hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">Locations</a>
           <a href="#contact" className="flex min-h-11 items-center rounded-sm px-ds-md font-sans text-base font-semibold text-foreground hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">Contact</a>
         </nav>
