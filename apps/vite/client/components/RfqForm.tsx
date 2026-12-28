@@ -1,9 +1,8 @@
-import { useState, type FormEvent } from "react"
+﻿import { useState, type FormEvent } from "react"
 import { AlertCircle, CheckCircle2, MessageCircle } from "lucide-react"
 import { whatsappLink } from "../lib/contact"
-import { Reveal } from "./Reveal"
 
-const SERVICES = ["Industrial Manpower", "Skilled Staffing", "Security", "Housekeeping", "Facility Management"]
+const SERVICES = ["Industrial Manpower", "Skilled & Semi-Skilled Staffing", "Security Services", "Corporate Housekeeping", "Facility Management"]
 const HEADCOUNTS = ["1–10", "11–50", "51–200", "200+"]
 const SHIFTS = ["Day", "Night", "Rotational", "Discuss on call"]
 
@@ -29,8 +28,9 @@ export function RfqForm() {
   const [sentLink, setSentLink] = useState("")
 
   function toggleService(service: string) {
-    setServices((prev) => (prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service]))
-    setErrors((prev) => ({ ...prev, services: undefined }))
+    const next = services.includes(service) ? services.filter((s) => s !== service) : [...services, service]
+    setServices(next)
+    if (next.length > 0) setErrors((prev) => ({ ...prev, services: undefined }))
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -50,7 +50,7 @@ export function RfqForm() {
       return
     }
     const message = [
-      "RFQ — JTNO Services website",
+      "RFQ: JTNO Services website",
       "",
       `Service: ${services.join(", ")}`,
       `Headcount: ${headcount}`,
@@ -67,24 +67,22 @@ export function RfqForm() {
   }
 
   return (
-    <section id="rfq" className="scroll-mt-24 border-b border-border bg-muted">
+    <section id="rfq" className="scroll-mt-28 border-b border-border bg-muted">
       <div className="mx-auto grid max-w-[1360px] gap-ds-xl px-ds-md py-ds-2xl md:px-ds-xl lg:grid-cols-12 lg:py-ds-3xl">
-        <div className="lg:col-span-4">
-          <Reveal>
-            <h2 className="font-sans text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[64px]">Ask for a quote.</h2>
-            <p className="mt-ds-lg font-sans text-lg leading-8 text-muted-foreground">Fill this in and it opens WhatsApp with your requirement already written. Our operations desk replies from there.</p>
-          </Reveal>
+        <div data-reveal className="lg:col-span-4">
+          <h2 className="font-sans text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[56px]">Ask for a quote.</h2>
+          <p className="mt-ds-lg font-sans text-lg leading-8 text-muted-foreground">Fill this in and it opens WhatsApp with your requirement already written. Our operations desk replies from there.</p>
         </div>
 
-        <form noValidate onSubmit={onSubmit} className="rounded-md border border-border bg-card lg:col-span-8">
+        <form data-reveal noValidate onSubmit={onSubmit} className="rounded-sm border border-border bg-card lg:col-span-8">
           <div className="border-b border-border px-ds-md py-ds-sm md:px-ds-xl">
-            <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground">All fields are required</p>
+            <p className="font-mono text-xs text-muted-foreground">All fields are required</p>
           </div>
           <div className="flex flex-col gap-ds-xl px-ds-md py-ds-xl md:px-ds-xl">
             <fieldset aria-describedby={errors.services ? "err-services" : undefined}>
               <legend className="font-sans text-base font-bold text-foreground">Service needed</legend>
               <p className="mt-ds-xs font-sans text-sm text-muted-foreground">Select one or more.</p>
-              <div id="rfq-services" tabIndex={-1} className="mt-ds-sm flex flex-wrap gap-ds-sm focus:outline-none">
+              <div id="rfq-services" tabIndex={-1} className="mt-ds-sm flex flex-wrap gap-ds-sm rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                 {SERVICES.map((service, index) => (
                   <label key={service} className={chip}>
                     <input type="checkbox" className="sr-only" checked={services.includes(service)} onChange={() => toggleService(service)} data-index={index} />
@@ -97,7 +95,7 @@ export function RfqForm() {
 
             <fieldset aria-describedby={errors.headcount ? "err-headcount" : undefined}>
               <legend className="font-sans text-base font-bold text-foreground">Approximate headcount</legend>
-              <div id="rfq-headcount" tabIndex={-1} className="mt-ds-sm flex flex-wrap gap-ds-sm focus:outline-none">
+              <div id="rfq-headcount" tabIndex={-1} className="mt-ds-sm flex flex-wrap gap-ds-sm rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                 {HEADCOUNTS.map((value) => (
                   <label key={value} className={`${chip} tabular-nums`}>
                     <input type="radio" name="headcount" className="sr-only" checked={headcount === value} onChange={() => { setHeadcount(value); setErrors((p) => ({ ...p, headcount: undefined })) }} />
@@ -116,7 +114,7 @@ export function RfqForm() {
 
             <fieldset aria-describedby={errors.shift ? "err-shift" : undefined}>
               <legend className="font-sans text-base font-bold text-foreground">Shift</legend>
-              <div id="rfq-shift" tabIndex={-1} className="mt-ds-sm flex flex-wrap gap-ds-sm focus:outline-none">
+              <div id="rfq-shift" tabIndex={-1} className="mt-ds-sm flex flex-wrap gap-ds-sm rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                 {SHIFTS.map((value) => (
                   <label key={value} className={chip}>
                     <input type="radio" name="shift" className="sr-only" checked={shift === value} onChange={() => { setShift(value); setErrors((p) => ({ ...p, shift: undefined })) }} />
@@ -143,7 +141,7 @@ export function RfqForm() {
 
           <div className="flex flex-col gap-ds-md border-t border-border px-ds-md py-ds-lg md:flex-row md:items-center md:justify-between md:px-ds-xl">
             <p className="font-sans text-sm text-muted-foreground">Opens WhatsApp with your answers filled in. You press send there. Nothing is stored on this page.</p>
-            <button type="submit" className="ds-button ds-button-primary min-h-12 px-ds-lg text-[15px]"><MessageCircle className="h-4 w-4" aria-hidden="true" />Send quote request on WhatsApp</button>
+            <button type="submit" className="ds-button ds-button-primary min-h-12 px-ds-lg text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><MessageCircle className="h-4 w-4" aria-hidden="true" />Send quote request on WhatsApp</button>
           </div>
 
           <div aria-live="polite">
@@ -153,7 +151,7 @@ export function RfqForm() {
             {sentLink && (
               <div className="flex items-start gap-ds-sm border-t border-border px-ds-md py-ds-md md:px-ds-xl">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
-                <p className="font-sans text-sm leading-6 text-foreground">Your quote request is ready in WhatsApp. Press send there to reach the operations desk. If WhatsApp did not open, <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">open it here</a>.</p>
+                <p className="font-sans text-sm leading-6 text-foreground">Your quote request is ready in WhatsApp. Press send there to reach the operations desk. If WhatsApp did not open, <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">open it here</a>.</p>
               </div>
             )}
           </div>

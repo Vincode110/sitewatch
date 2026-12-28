@@ -476,3 +476,68 @@
     font-weight: var(--font-weight-mono);
   }
 }
+
+/* ---- base refinements ---- */
+@layer base {
+  html { scroll-behavior: smooth; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  img { background-color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- motion layer: dossier-style entrance, one quiet rhythm, only when motion is welcome ---- */
+@keyframes jt-settle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+@keyframes jt-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes jt-line {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+@keyframes jt-swap {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.anim-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.anim-line > span { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-settle { animation: jt-settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-rise { animation: jt-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-line > span { animation: jt-line 0.95s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-line:nth-of-type(1) > span { animation-delay: 0.1s; }
+  .anim-line:nth-of-type(2) > span { animation-delay: 0.22s; }
+  .anim-line:nth-of-type(3) > span { animation-delay: 0.34s; }
+  .anim-delay-1 { animation-delay: 0.48s; }
+  .anim-delay-2 { animation-delay: 0.62s; }
+  .anim-delay-3 { animation-delay: 0.78s; }
+  .anim-delay-4 { animation-delay: 0.94s; }
+  .tab-in { animation: jt-swap 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.75s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js-reveal [data-reveal][data-shown="true"] { opacity: 1; transform: none; }
+  .js-reveal [data-stagger] > [data-reveal]:nth-child(2) { --reveal-delay: 70ms; }
+  .js-reveal [data-stagger] > [data-reveal]:nth-child(3) { --reveal-delay: 140ms; }
+  .js-reveal [data-stagger] > [data-reveal]:nth-child(4) { --reveal-delay: 210ms; }
+  .js-reveal [data-stagger] > [data-reveal]:nth-child(5) { --reveal-delay: 280ms; }
+}
