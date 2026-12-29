@@ -1,5 +1,6 @@
 ﻿import { useState, type FormEvent } from "react"
-import { AlertCircle, CheckCircle2, MessageCircle } from "lucide-react"
+import { AlertCircle, CheckCircle2 } from "lucide-react"
+import WhatsAppIcon from "./WhatsAppIcon"
 import { whatsappLink } from "../lib/contact"
 
 const SERVICES = ["Industrial Manpower", "Skilled & Semi-Skilled Staffing", "Security Services", "Corporate Housekeeping", "Facility Management"]
@@ -15,7 +16,7 @@ function normaliseMobile(value: string) {
   return digits
 }
 
-const chip = "relative flex min-h-11 cursor-pointer items-center rounded-sm border border-input bg-card px-ds-md font-mono text-sm text-foreground transition-colors duration-150 hover:border-foreground has-[:checked]:border-secondary has-[:checked]:bg-secondary has-[:checked]:text-secondary-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+const chip = "relative flex min-h-11 cursor-pointer items-center rounded-sm border border-input bg-card px-ds-sm font-mono text-[13px] text-foreground transition-colors duration-150 hover:border-foreground has-[:checked]:border-secondary has-[:checked]:bg-secondary has-[:checked]:text-secondary-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring sm:px-ds-md sm:text-sm"
 
 export function RfqForm() {
   const [services, setServices] = useState<string[]>([])
@@ -36,12 +37,12 @@ export function RfqForm() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const next: Errors = {}
-    if (services.length === 0) next.services = "Select at least one service. You can pick more than one."
-    if (!headcount) next.headcount = "Choose an approximate headcount. A rough range is enough."
-    if (location.trim().length < 2) next.location = "Enter the town or area of the site, for example Baddi or Mohali."
-    if (!shift) next.shift = "Choose a shift, or pick “Discuss on call”."
-    if (name.trim().length < 2) next.name = "Enter your name so the desk knows whom to address."
-    if (normaliseMobile(mobile).length !== 10) next.mobile = "Enter a 10-digit mobile number, for example 98765 43210."
+    if (services.length === 0) next.services = "Select at least one service."
+    if (!headcount) next.headcount = "Choose a headcount range."
+    if (location.trim().length < 2) next.location = "Enter the site town or area."
+    if (!shift) next.shift = "Choose a shift."
+    if (name.trim().length < 2) next.name = "Enter your name."
+    if (normaliseMobile(mobile).length !== 10) next.mobile = "Enter a 10-digit mobile number."
     setErrors(next)
     if (Object.keys(next).length > 0) {
       setSentLink("")
@@ -70,18 +71,14 @@ export function RfqForm() {
     <section id="rfq" className="scroll-mt-28 border-b border-border bg-muted">
       <div className="mx-auto grid max-w-[1360px] gap-ds-xl px-ds-md py-ds-2xl md:px-ds-xl lg:grid-cols-12 lg:py-ds-3xl">
         <div data-reveal className="lg:col-span-4">
-          <h2 className="font-sans text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[56px]">Ask for a quote.</h2>
-          <p className="mt-ds-lg font-sans text-lg leading-8 text-muted-foreground">Fill this in and it opens WhatsApp with your requirement already written. Our operations desk replies from there.</p>
+          <h2 className="font-sans text-4xl font-bold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[56px]">Ask for a quote.</h2>
+          <p className="mt-ds-lg max-w-[22rem] font-sans text-lg leading-8 text-muted-foreground">Fill in the basics. It opens WhatsApp with your requirement ready to send.</p>
         </div>
 
         <form data-reveal noValidate onSubmit={onSubmit} className="rounded-sm border border-border bg-card lg:col-span-8">
-          <div className="border-b border-border px-ds-md py-ds-sm md:px-ds-xl">
-            <p className="font-mono text-xs text-muted-foreground">All fields are required</p>
-          </div>
-          <div className="flex flex-col gap-ds-xl px-ds-md py-ds-xl md:px-ds-xl">
+          <div className="flex flex-col gap-ds-lg px-ds-md py-ds-lg md:px-ds-xl md:py-ds-xl">
             <fieldset aria-describedby={errors.services ? "err-services" : undefined}>
               <legend className="font-sans text-base font-bold text-foreground">Service needed</legend>
-              <p className="mt-ds-xs font-sans text-sm text-muted-foreground">Select one or more.</p>
               <div id="rfq-services" tabIndex={-1} className="mt-ds-sm flex flex-wrap gap-ds-sm rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                 {SERVICES.map((service, index) => (
                   <label key={service} className={chip}>
@@ -125,7 +122,7 @@ export function RfqForm() {
               {errors.shift && <p id="err-shift" className="mt-ds-sm flex items-start gap-ds-xs font-sans text-sm text-destructive"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{errors.shift}</p>}
             </fieldset>
 
-            <div className="grid gap-ds-xl border-t border-border pt-ds-xl md:grid-cols-2 md:gap-ds-lg">
+            <div className="grid gap-ds-lg border-t border-border pt-ds-xl md:grid-cols-2">
               <div className="flex flex-col gap-ds-xs">
                 <label htmlFor="rfq-name" className="font-sans text-base font-bold text-foreground">Your name</label>
                 <input id="rfq-name" type="text" autoComplete="name" placeholder="e.g. Harpreet Singh" value={name} onChange={(e) => { setName(e.target.value); setErrors((p) => ({ ...p, name: undefined })) }} aria-invalid={!!errors.name} aria-describedby={errors.name ? "err-name" : undefined} className="ds-input min-h-12 w-full bg-card px-ds-md aria-[invalid=true]:border-destructive" />
@@ -140,18 +137,18 @@ export function RfqForm() {
           </div>
 
           <div className="flex flex-col gap-ds-md border-t border-border px-ds-md py-ds-lg md:flex-row md:items-center md:justify-between md:px-ds-xl">
-            <p className="font-sans text-sm text-muted-foreground">Opens WhatsApp with your answers filled in. You press send there. Nothing is stored on this page.</p>
-            <button type="submit" className="ds-button ds-button-primary min-h-12 px-ds-lg text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><MessageCircle className="h-4 w-4" aria-hidden="true" />Send quote request on WhatsApp</button>
+            <p className="font-sans text-sm text-muted-foreground">Nothing is stored on this page. You press send in WhatsApp.</p>
+            <button type="submit" className="ds-button ds-button-primary min-h-12 px-ds-lg text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><WhatsAppIcon className="h-4 w-4 shrink-0" />Send request on WhatsApp</button>
           </div>
 
           <div aria-live="polite">
             {Object.keys(errors).some((k) => errors[k as keyof Errors]) && (
-              <p className="border-t border-border px-ds-md py-ds-md font-sans text-sm text-destructive md:px-ds-xl">A few answers are missing. Check the notes under each field above.</p>
+              <p className="border-t border-border px-ds-md py-ds-md font-sans text-sm text-destructive md:px-ds-xl">Some answers are missing. Check the notes under each field.</p>
             )}
             {sentLink && (
               <div className="flex items-start gap-ds-sm border-t border-border px-ds-md py-ds-md md:px-ds-xl">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
-                <p className="font-sans text-sm leading-6 text-foreground">Your quote request is ready in WhatsApp. Press send there to reach the operations desk. If WhatsApp did not open, <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">open it here</a>.</p>
+                <p className="font-sans text-sm leading-6 text-foreground">Your request is ready in WhatsApp. Press send there to reach the operations desk. If it did not open, <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">open it here</a>.</p>
               </div>
             )}
           </div>

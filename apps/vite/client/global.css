@@ -512,6 +512,18 @@
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes jt-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes jt-tab-img {
+  from { opacity: 0.35; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes jt-menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
 
 .anim-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .anim-line > span { display: block; }
@@ -527,7 +539,12 @@
   .anim-delay-2 { animation-delay: 0.62s; }
   .anim-delay-3 { animation-delay: 0.78s; }
   .anim-delay-4 { animation-delay: 0.94s; }
+  .anim-delay-5 { animation-delay: 1.08s; }
   .tab-in { animation: jt-swap 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .tab-img { animation: jt-tab-img 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .jt-track { animation: jt-marquee 30s linear infinite; will-change: transform; }
+  .jt-track.jt-paused { animation-play-state: paused; }
+  .jt-menu { animation: jt-menu-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
   .js-reveal [data-reveal] {
     opacity: 0;
@@ -536,6 +553,13 @@
     transition-delay: var(--reveal-delay, 0ms);
   }
   .js-reveal [data-reveal][data-shown="true"] { opacity: 1; transform: none; }
+  .js-reveal .jt-draw[data-reveal] {
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  }
+  .js-reveal .jt-draw[data-reveal][data-shown="true"] { transform: scaleX(1); }
   .js-reveal [data-stagger] > [data-reveal]:nth-child(2) { --reveal-delay: 70ms; }
   .js-reveal [data-stagger] > [data-reveal]:nth-child(3) { --reveal-delay: 140ms; }
   .js-reveal [data-stagger] > [data-reveal]:nth-child(4) { --reveal-delay: 210ms; }
