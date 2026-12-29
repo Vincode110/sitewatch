@@ -47,7 +47,7 @@
   --ds-button-secondary-border-width: 1px;
   --ds-menu-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 12%, transparent);
 
-  --ds-font-ibm-plex-mono: "ibm-plex-mono", sans-serif;
+  --ds-font-barlow: "Barlow", sans-serif;
   --ds-font-libre-franklin: "libre-franklin", sans-serif;
 }
 @theme inline {
@@ -98,7 +98,7 @@
   --text-caption: 0.875rem;
   --text-caption--line-height: 1.25;
   --text-caption--letter-spacing: 0.01em;
-  --font-caption: var(--ds-font-ibm-plex-mono);
+  --font-caption: var(--ds-font-barlow);
   --font-style-caption: normal;
   --text-display: 4.25rem;
   --text-display--line-height: 1;
@@ -113,22 +113,22 @@
   --text-label: 0.875rem;
   --text-label--line-height: 1.25;
   --text-label--letter-spacing: 0.01em;
-  --font-label: var(--ds-font-ibm-plex-mono);
+  --font-label: var(--ds-font-barlow);
   --font-style-label: normal;
   --text-mono: 0.875rem;
   --text-mono--line-height: 1.5;
   --text-mono--letter-spacing: normal;
-  --font-mono: var(--ds-font-ibm-plex-mono);
+  --font-mono: var(--ds-font-barlow);
   --font-style-mono: normal;
 
   --font-sans: var(--font-body);
 
   --font-weight-body: 400;
-  --font-weight-caption: 400;
+  --font-weight-caption: 500;
   --font-weight-display: 700;
   --font-weight-heading: 700;
-  --font-weight-label: 500;
-  --font-weight-mono: 400;
+  --font-weight-label: 600;
+  --font-weight-mono: 500;
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;

@@ -27,7 +27,7 @@ export function Hero() {
             <span className="anim-line"><span>for your site.</span></span>
           </h1>
 
-          <p className="anim-rise anim-delay-1 mt-ds-md font-mono text-sm font-medium text-primary">Chandigarh · Mohali · Panchkula · Baddi</p>
+          <p className="anim-rise anim-delay-1 mt-ds-md font-mono text-sm font-semibold tracking-[0.01em] text-primary">Chandigarh · Mohali · Panchkula · Baddi</p>
 
           <p className="anim-rise anim-delay-2 mt-ds-md max-w-[34rem] font-sans text-lg leading-8 text-secondary-foreground/80">Manpower, security and housekeeping for factories, warehouses and offices across the Tricity. One desk handles it.</p>
 
@@ -43,9 +43,9 @@ export function Hero() {
           </div>
 
           <div className="anim-rise anim-delay-4 mt-ds-xl border-t border-secondary-foreground/20 pt-ds-md">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-secondary-foreground/60">Operations desk</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-secondary-foreground/60">Operations desk</p>
             <div className="mt-ds-xs flex flex-wrap items-baseline gap-x-ds-lg gap-y-ds-xs">
-              <a href={PHONE_TEL} aria-label="Call the operations desk on +91 98782 48117" className="inline-flex min-h-12 items-center rounded-sm font-mono text-2xl tabular-nums text-secondary-foreground underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:text-[30px]">+91 98782 48117</a>
+              <a href={PHONE_TEL} aria-label="Call the operations desk on +91 98782 48117" className="inline-flex min-h-12 items-center rounded-sm font-mono text-2xl font-semibold tracking-[-0.01em] tabular-nums text-secondary-foreground underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:text-[30px]">+91 98782 48117</a>
               <p className="font-sans text-sm leading-6 text-secondary-foreground/70">Mon–Sat, 10:00 am to 5:30 pm</p>
             </div>
           </div>
@@ -81,7 +81,7 @@ export function Hero() {
             {[0, 1].map((copy) => (
               <ul key={copy} className="flex shrink-0 items-center">
                 {STRIP_ITEMS.map((item) => (
-                  <li key={item} className="flex items-center gap-ds-md whitespace-nowrap pr-ds-md font-mono text-xs font-medium uppercase tracking-[0.1em] text-secondary-foreground/85 sm:gap-ds-lg sm:pr-ds-lg sm:text-sm">
+                  <li key={item} className="flex items-center gap-ds-md whitespace-nowrap pr-ds-md font-mono text-xs font-semibold uppercase tracking-[0.1em] text-secondary-foreground/85 sm:gap-ds-lg sm:pr-ds-lg sm:text-sm">
                     {item}
                     <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-primary" />
                   </li>

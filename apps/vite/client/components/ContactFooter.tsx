@@ -8,7 +8,7 @@ export function ContactStrip() {
       <div data-reveal className="mx-auto flex max-w-[1360px] flex-col gap-ds-lg px-ds-md py-ds-xl md:px-ds-xl lg:flex-row lg:items-center lg:justify-between lg:py-ds-2xl">
         <div>
           <h2 className="font-sans text-3xl font-bold leading-tight tracking-[-0.02em] text-primary-foreground md:text-4xl">Prefer to talk?</h2>
-          <p className="mt-ds-xs font-mono text-lg tabular-nums text-primary-foreground md:text-xl">+91 98782 48117 · 0172-5070601</p>
+          <p className="mt-ds-xs font-mono text-lg font-semibold tabular-nums text-primary-foreground md:text-xl">+91 98782 48117 · 0172-5070601</p>
         </div>
         <div className="flex flex-col gap-ds-sm sm:flex-row">
           <a href={PHONE_TEL} aria-label="Call now: operations mobile +91 98782 48117" className="ds-button min-h-12 border-secondary bg-secondary px-ds-lg text-[15px] text-secondary-foreground hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">
@@ -31,7 +31,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1360px] flex-col gap-ds-sm px-ds-md py-ds-lg md:flex-row md:items-center md:justify-between md:px-ds-xl">
         <div>
           <p className="font-sans text-base font-bold tracking-[-0.01em] text-secondary-foreground">JTNO Services Private Limited</p>
-          <p className="mt-0.5 font-mono text-xs text-secondary-foreground/65">Manpower · Security · Facilities</p>
+          <p className="mt-0.5 font-mono text-xs font-medium text-secondary-foreground/65">Manpower · Security · Facilities</p>
         </div>
         <address className="font-sans text-sm not-italic leading-6 text-secondary-foreground/70 md:text-right">SCO 218-219, Sector 34A · Plot 733, Industrial Area Phase 2, Chandigarh</address>
       </div>

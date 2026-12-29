@@ -16,7 +16,7 @@ function normaliseMobile(value: string) {
   return digits
 }
 
-const chip = "relative flex min-h-11 cursor-pointer items-center rounded-sm border border-input bg-card px-ds-sm font-mono text-[13px] text-foreground transition-colors duration-150 hover:border-foreground has-[:checked]:border-secondary has-[:checked]:bg-secondary has-[:checked]:text-secondary-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring sm:px-ds-md sm:text-sm"
+const chip = "relative flex min-h-11 cursor-pointer items-center rounded-sm border border-input bg-card px-ds-sm font-mono text-[13px] font-medium text-foreground transition-colors duration-150 hover:border-foreground has-[:checked]:border-secondary has-[:checked]:bg-secondary has-[:checked]:text-secondary-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring sm:px-ds-md sm:text-sm"
 
 export function RfqForm() {
   const [services, setServices] = useState<string[]>([])

@@ -69,7 +69,7 @@ export function ServiceIndex() {
       <div className="relative mx-auto max-w-[1360px] px-ds-md py-ds-2xl md:px-ds-xl lg:py-ds-3xl">
         <div data-reveal className="grid gap-ds-md pb-ds-xl lg:grid-cols-12 lg:items-end">
           <h2 className="font-sans text-4xl font-bold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[56px] lg:col-span-8">What we can put on your site.</h2>
-          <p className="font-mono text-sm text-muted-foreground lg:col-span-4 lg:text-right">Five services. One desk.</p>
+          <p className="font-mono text-sm font-medium text-muted-foreground lg:col-span-4 lg:text-right">Five services. One desk.</p>
         </div>
 
         <div data-reveal className="grid gap-ds-xl lg:grid-cols-12">
@@ -113,17 +113,17 @@ export function ServiceIndex() {
               <h3 className="font-sans text-2xl font-bold leading-tight tracking-[-0.02em] text-secondary-foreground md:text-[28px]">{current.name}</h3>
               <p className="mt-ds-xs font-sans text-base leading-7 text-secondary-foreground/80">{current.summary}</p>
 
-              <h4 className="mt-ds-lg font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary">Good fit for</h4>
+              <h4 className="mt-ds-lg font-mono text-xs font-semibold uppercase tracking-[0.12em] text-primary">Good fit for</h4>
               <ul className="mt-ds-xs">
                 {current.suited.map((item, index) => (
                   <li key={index} className="border-b border-secondary-foreground/15 py-ds-sm font-sans text-[15px] leading-6 text-secondary-foreground last:border-b-0">{item}</li>
                 ))}
               </ul>
 
-              <h4 className="mt-ds-lg font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary">How it runs</h4>
+              <h4 className="mt-ds-lg font-mono text-xs font-semibold uppercase tracking-[0.12em] text-primary">How it runs</h4>
               <ol className="mt-ds-xs">
                 {current.expect.map((item, index) => (
-                  <li key={index} className="flex gap-ds-sm border-b border-secondary-foreground/15 py-ds-sm font-sans text-[15px] leading-6 text-secondary-foreground last:border-b-0"><span className="font-mono text-sm leading-6 tabular-nums text-secondary-foreground/60">{`0${index + 1}`}</span>{item}</li>
+                  <li key={index} className="flex gap-ds-sm border-b border-secondary-foreground/15 py-ds-sm font-sans text-[15px] leading-6 text-secondary-foreground last:border-b-0"><span className="font-mono text-sm font-semibold leading-6 tabular-nums text-secondary-foreground/60">{`0${index + 1}`}</span>{item}</li>
                 ))}
               </ol>
 
